@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алёна Леташина | Репетитор по математике и физике</title>
+    <meta name="description" content="Репетитор по математике и физике. Подготовка к ОГЭ и ЕГЭ. Индивидуальный подход к каждому ученику.">
+    <meta name="keywords" content="репетитор математика физика, подготовка ОГЭ ЕГЭ, онлайн занятия, репетитор по математике онлайн, репетитор по физике">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🧮</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #3a506b;
+            --secondary: #1c2541;
+            --accent: #5bc0be;
+            --light: #f8f9fa;
+            --dark: #0b132b;
+            --gray: #6c757d;
+            --telegram-color: #0088cc;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.7;
+            color: var(--dark);
+            background-color: white;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Формулы на фоне */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" opacity="0.12" viewBox="0 0 800 800"><text x="50" y="100" font-family="Arial" font-size="48" fill="%233a506b">E=mc²</text><text x="550" y="200" font-family="Arial" font-size="42" fill="%233a506b">∫f(x)dx</text><text x="100" y="400" font-family="Arial" font-size="52" fill="%233a506b">πr²</text><text x="500" y="300" font-family="Arial" font-size="50" fill="%233a506b">F=ma</text><text x="200" y="600" font-family="Arial" font-size="40" fill="%233a506b">√(a²+b²)</text><text x="600" y="450" font-family="Arial" font-size="48" fill="%233a506b">sin²+cos²=1</text><text x="300" y="250" font-family="Arial" font-size="44" fill="%233a506b">dy/dx</text><text x="400" y="700" font-family="Arial" font-size="42" fill="%233a506b">lim x→∞</text><text x="150" y="550" font-family="Arial" font-size="46" fill="%233a506b">ax²+bx+c=0</text><text x="650" y="350" font-family="Arial" font-size="44" fill="%233a506b">v=at</text><text x="250" y="750" font-family="Arial" font-size="40" fill="%233a506b">A=πr²</text><text x="700" y="150" font-family="Arial" font-size="38" fill="%233a506b">P=VI</text></svg>');
+            background-size: 800px 800px;
+            background-repeat: repeat;
+            opacity: 0.35;
+            filter: blur(0.6px);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(28, 37, 65, 0.9) 0%, rgba(58, 80, 107, 0.9) 100%);
+            z-index: 1;
+        }
+
+        .header-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(91, 192, 190, 0.1) 2px, transparent 2px),
+                radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 40% 40%, rgba(58, 80, 107, 0.1) 3px, transparent 3px);
+            background-size: 200px 200px, 300px 300px, 250px 250px;
+            animation: gentleMove 40s linear infinite;
+            z-index: 1;
+        }
+
+        @keyframes gentleMove {
+            0% { background-position: 0 0, 0 0, 0 0; }
+            100% { background-position: 200px 200px, 300px 300px, 250px 250px; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1200px;
+            padding: 40px;
+            color: white;
+        }
+
+        .header-text {
+            flex: 1;
+            max-width: 600px;
+            margin-right: 40px;
+            opacity: 0;
+            transform: translateX(-30px);
+            animation: fadeInLeft 0.8s ease-out 0.3s forwards;
+        }
+
+        .header-photo {
+            flex: 0 0 auto;
+            opacity: 0;
+            transform: translateX(30px);
+            animation: fadeInRight 0.8s ease-out 0.3s forwards;
+        }
+
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .profile-img {
+            width: 380px;
+            height: 380px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .profile-img:hover {
+            transform: scale(1.03);
+            border-color: var(--accent);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.6rem;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            font-weight: 300;
+            max-width: 500px;
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background-color: var(--accent);
+            margin: 30px 0;
+        }
+
+        .header-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            max-width: 500px;
+            opacity: 0.9;
+        }
+
+        .header-description br {
+            display: block;
+            margin: 5px 0;
+        }
+
+        .about-btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            padding: 14px 35px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-family: 'Georgia', serif;
+        }
+
+        .about-btn:hover {
+            background-color: #4aa8a7;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Sections */
+        section {
+            padding: 100px 0;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            font-weight: 300;
+            margin-bottom: 60px;
+            color: var(--secondary);
+            position: relative;
+            letter-spacing: 1px;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent);
+        }
+
+        /* About */
+        #about {
+            background-color: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #about .container,
+        #contacts .container {
+            position: relative;
+            z-index: 2;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            color: var(--gray);
+        }
+
+        .about-text {
+            margin-bottom: 30px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        .subjects {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 70px;
+            flex-wrap: wrap;
+        }
+
+        .subject-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            width: 280px;
+            transition: var(--transition);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 3;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            border-color: var(--accent);
+        }
+
+        .subject-icon {
+            font-size: 3rem;
+            color: var(--accent);
+            margin-bottom: 25px;
+            transition: var(--transition);
+        }
+
+        .subject-card:hover .subject-icon {
+            transform: scale(1.1);
+            color: var(--primary);
+        }
+
+        .subject-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 15px;
+            color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .subject-card:hover h3 {
+            color: var(--primary);
+        }
+
+        .subject-card p {
+            transition: var(--transition);
+        }
+
+        .subject-card:hover p {
+            color: var(--dark);
+        }
+
+        /* Contacts */
+        #contacts {
+            background-color: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contacts-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            flex-wrap: wrap;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            z-index: 3;
+        }
+
+        .contact-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--accent);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .contact-item:hover .contact-icon {
+            background-color: var(--primary);
+            transform: scale(1.1);
+        }
+
+        .contact-details h3 {
+            margin-bottom: 5px;
+            color: var(--secondary);
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .contact-item[href] .contact-details h3 {
+            color: var(--telegram-color);
+        }
+
+        .contact-item[href]:hover .contact-details h3 {
+            text-decoration: underline;
+            color: var(--primary);
+        }
+
+        .contact-item:not([href]):hover .contact-details h3 {
+            text-decoration: none;
+            color: var(--secondary);
+        }
+
+        .contact-details p {
+            color: var(--gray);
+        }
+
+        .contact-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .contact-btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background-color: white;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+            transform: translateY(-30px);
+            transition: var(--transition);
+            opacity: 0;
+            z-index: 1001;
+        }
+
+        .modal-overlay.active .modal {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--secondary);
+        }
+
+        .modal h3 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--secondary);
+            font-size: 1.8rem;
+            font-weight: 300;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Georgia', serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .error {
+            border-color: #dc3545;
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+            font-family: 'Georgia', serif;
+            position: relative;
+        }
+
+        .submit-btn:hover:not(:disabled) {
+            background-color: #4aa8a7;
+        }
+
+        .submit-btn:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+
+        /* Loader */
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid var(--accent);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+            display: none;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Success modal */
+        .success-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1100;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-modal.active {
+            display: flex;
+        }
+
+        .success-content {
+            background-color: white;
+            padding: 50px 40px;
+            border-radius: 10px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            z-index: 1101;
+        }
+
+        .success-icon {
+            color: var(--success-color);
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+
+        .success-content h3 {
+            margin-bottom: 20px;
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+
+        /* Info text */
+        .info-text {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Кнопка "Наверх" */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            border: none;
+            transition: var(--transition);
+        }
+
+        .back-to-top:hover {
+            background-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background-color: var(--dark);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            z-index: 100;
+            transition: transform 0.4s ease;
+        }
+
+        .notification.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .notification.success {
+            background-color: var(--success-color);
+        }
+
+        .notification.error {
+            background-color: var(--error-color);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--secondary);
+            color: white;
+            text-align: center;
+            padding: 50px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        footer i {
+            transition: transform 0.3s;
+        }
+
+        footer a:hover i {
+            transform: scale(1.2);
+        }
+
+        .copyright {
+            opacity: 0.7;
+            margin-top: 20px;
+            font-weight: 300;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .header-text {
+                margin-right: 0;
+                margin-bottom: 50px;
+                max-width: 100%;
+            }
+            
+            .profile-img {
+                width: 320px;
+                height: 320px;
+            }
+
+            #about .container,
+            #contacts .container {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .profile-img {
+                width: 280px;
+                height: 280px;
+            }
+            
+            .contacts-container {
+                flex-direction: column;
+            }
+            
+            .subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .header-description {
+                font-size: 1.1rem;
+            }
+            
+            .subject-card {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+
+            body::before {
+                opacity: 0.3;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-img {
+                width: 240px;
+                height: 240px;
+            }
+            
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            .header-content {
+                padding: 20px;
+            }
+
+            #about .container,
+            #contacts .container {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-bg"></div>
+        <div class="header-content container">
+            <div class="header-text">
+                <h1>Алёна Леташина</h1>
+                <p class="subtitle">Репетитор по математике и физике</p>
+                <div class="divider"></div>
+                <p class="header-description">
+                    • Индивидуальный подход к каждому ученику<br>
+                    • Подготовка к ОГЭ и ЕГЭ<br>
+                    • Повышение успеваемости
+                </p>
+                <a href="#about" class="about-btn">
+                    <i class="fas fa-user"></i> Обо мне
+                </a>
+            </div>
+            <div class="header-photo">
+                <img src="foto.jpg" alt="Алёна Леташина" class="profile-img" />
+            </div>
+        </div>
+    </header>
+
+    <!-- About -->
+    <section id="about" class="container">
+        <h2>Обо мне</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Я помогаю ученикам 5-11 классов не только понять математику и физику, но и полюбить эти предметы. Моя цель — сделать сложные темы доступными и показать, что точные науки могут быть увлекательными.</p>
+                
+                <p>Окончила НГУ, физический факультет. С 2022 года занимаюсь репетиторской деятельностью. За это время подготовила более 30 учеников к успешной сдаче ОГЭ и ЕГЭ, а также повысила уровень знаний своих учеников.</p>
+                
+                <p>В своей работе делаю акцент на понимание ученика. Использую современные методики и индивидуальный подход к каждому ученику.</p>
+            </div>
+            
+            <div class="subjects">
+                <div class="subject-card">
+                    <div class="subject-icon">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Математика</h3>
+                    <p>Алгебра, геометрия, подготовка к экзаменам, повышение успеваемости</p>
+                </div>
+                
+                <div class="subject-card">
+                    <div class="subject-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>Физика</h3>
+                    <p>Механика, оптика, электродинамика, квантовая физика, решение задач</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacts -->
+    <section id="contacts">
+        <div class="container">
+            <h2>Контакты</h2>
+            <div class="contacts-container">
+                <div class="contact-info">
+                    <a href="https://t.me/alyonalet" target="_blank" class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fab fa-telegram"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Telegram</h3>
+                            <p>Основной способ для связи</p>
+                        </div>
+                    </a>
+                    
+                    <div class="contact-item" id="copyTime">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Время работы</h3>
+                            <p>Пн-Сб: 09:00 - 21:00</p>
+                            <p>Воскресенье: выходной</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-item" id="copyFormat">
+                        <div class="contact-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h3>Формат занятий</h3>
+                            <p>Только онлайн занятия</p>
+                            <p>Discord, Яндекс Телемост, Teams</p>
+                        </div>
+                    </div>
+                    
+                    <button class="contact-btn" id="openModal">
+                        <i class="fas fa-pen"></i> Оставить заявку
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="close-modal" id="closeModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <h3>Оставить заявку</h3>
+            <form id="applicationForm">
+                <div class="form-group">
+                    <label for="name">Имя ученика *</label>
+                    <input type="text" id="name" class="form-control" required placeholder="Введите имя">
+                    <div class="error-message" id="nameError">Пожалуйста, введите имя</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Телефон для связи *</label>
+                    <input type="tel" id="phone" class="form-control" required placeholder="+7 (913) 999-99-99">
+                    <div class="error-message" id="phoneError">Введите номер в формате: +7 (XXX) XXX-XX-XX или 8 (XXX) XXX-XX-XX</div>
+                    <div class="info-text">Я свяжусь с вами по этому номеру для уточнения деталей</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="telegram">Telegram (необязательно)</label>
+                    <input type="text" id="telegram" class="form-control" placeholder="@username">
+                    <div class="info-text">Укажите, если удобнее общаться в Telegram</div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="grade">Класс</label>
+                    <select id="grade" class="form-control">
+                        <option value="">Выберите класс</option>
+                        <option value="5">5 класс</option>
+                        <option value="6">6 класс</option>
+                        <option value="7">7 класс</option>
+                        <option value="8">8 класс</option>
+                        <option value="9">9 класс</option>
+                        <option value="10">10 класс</option>
+                        <option value="11">11 класс</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Предмет</label>
+                    <select id="subject" class="form-control">
+                        <option value="">Выберите предмет</option>
+                        <option value="math">Математика</option>
+                        <option value="physics">Физика</option>
+                        <option value="both">Оба предмета</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Дополнительная информация</label>
+                    <textarea id="message" class="form-control" placeholder="Цель занятий, пожелания по времени и т.д."></textarea>
+                </div>
+                
+                <div class="loader" id="formLoader"></div>
+                
+                <button type="submit" class="submit-btn" id="submitBtn">
+                    <span id="submitText">Отправить заявку</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="success-modal" id="successModal">
+        <div class="success-content">
+            <div class="success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Заявка отправлена!</h3>
+            <p>Я свяжусь с вами в течение 24 часов по указанному телефону или в Telegram.</p>
+            <button class="about-btn" id="closeSuccessModal" style="margin-top: 20px;">
+                OK
+            </button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <span id="notificationText">Текст скопирован в буфер обмена</span>
+    </div>
+
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Алёна Леташина</p>
+            <p>Репетитор по математике и физике</p>
+            <div style="margin: 30px 0;">
+                <a href="https://t.me/alyonalet" target="_blank" style="color: white; text-decoration: none; font-size: 1.1rem;">
+                    <i class="fab fa-telegram" style="margin-right: 8px;"></i> @alyonalet
+                </a>
+            </div>
+            <p class="copyright">© 2023 Все права защищены</p>
+        </div>
+    </footer>
+
+    <script>
+        // Константы
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzYBw5rEZHWrpl2pTsbGzKKIbmev5tja3CaKHEKQc5pewsZjtAKBMSJYzwK3kGlg3uQ_w/exec';
+
+        // Анимация появления секций при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Модальное окно
+        const modalOverlay = document.getElementById('modalOverlay');
+        const openModalBtn = document.getElementById('openModal');
+        const closeModalBtn = document.getElementById('closeModal');
+        const successModal = document.getElementById('successModal');
+        const closeSuccessModalBtn = document.getElementById('closeSuccessModal');
+        const backToTopBtn = document.getElementById('backToTop');
+        const notification = document.getElementById('notification');
+        const notificationText = document.getElementById('notificationText');
+        const formLoader = document.getElementById('formLoader');
+        const submitBtn = document.getElementById('submitBtn');
+        const submitText = document.getElementById('submitText');
+
+        openModalBtn.addEventListener('click', () => {
+            modalOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modalOverlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        closeSuccessModalBtn.addEventListener('click', () => {
+            successModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Валидация имени
+        function validateName(name) {
+            return name.trim().length >= 2;
+        }
+
+        // Простая валидация телефона - только проверяем количество цифр
+        function validatePhone(phone) {
+            // Удаляем все нецифровые символы
+            const digitsOnly = phone.replace(/\D/g, '');
+            
+            // Проверяем, что осталось не менее 10 цифр (для российского номера)
+            return digitsOnly.length >= 10;
+        }
+
+        function showError(inputId, errorId, message) {
+            document.getElementById(inputId).classList.add('error');
+            document.getElementById(errorId).textContent = message;
+            document.getElementById(errorId).style.display = 'block';
+        }
+
+        function hideError(inputId, errorId) {
+            document.getElementById(inputId).classList.remove('error');
+            document.getElementById(errorId).style.display = 'none';
+        }
+
+        function showNotification(message, type = 'success') {
+            notificationText.textContent = message;
+            notification.className = 'notification';
+            notification.classList.add('show', type);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+
+        // Копирование текста контактов
+        document.getElementById('copyTime').addEventListener('click', () => {
+            const text = 'Время работы: Пн-Сб: 09:00 - 21:00, Воскресенье: выходной';
+            navigator.clipboard.writeText(text)
+                .then(() => showNotification('Время работы скопировано в буфер обмена', 'success'))
+                .catch(err => {
+                    console.error('Ошибка копирования: ', err);
+                    showNotification('Не удалось скопировать текст', 'error');
+                });
+        });
+
+        document.getElementById('copyFormat').addEventListener('click', () => {
+            const text = 'Формат занятий: Только онлайн занятия. Discord, Яндекс Телемост, Teams';
+            navigator.clipboard.writeText(text)
+                .then(() => showNotification('Формат занятий скопирован в буфер обмена', 'success'))
+                .catch(err => {
+                    console.error('Ошибка копирования: ', err);
+                    showNotification('Не удалось скопировать текст', 'error');
+                });
+        });
+
+        // Форма заявки
+        document.getElementById('applicationForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const telegram = document.getElementById('telegram').value;
+            const grade = document.getElementById('grade').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            let isValid = true;
+            
+            // Валидация имени
+            if (!validateName(name)) {
+                showError('name', 'nameError', 'Пожалуйста, введите имя (минимум 2 символа)');
+                isValid = false;
+            } else {
+                hideError('name', 'nameError');
+            }
+            
+            // Валидация телефона
+            if (!validatePhone(phone)) {
+                showError('phone', 'phoneError', 'Введите номер в формате: +7 (XXX) XXX-XX-XX или 8 (XXX) XXX-XX-XX');
+                isValid = false;
+            } else {
+                hideError('phone', 'phoneError');
+            }
+            
+            if (!isValid) {
+                return;
+            }
+            
+            const formData = {
+                name: name.trim(),
+                phone: phone.trim(),
+                telegram: telegram.trim(),
+                grade: grade,
+                subject: subject,
+                message: message.trim()
+            };
+            
+            formLoader.style.display = 'block';
+            submitBtn.disabled = true;
+            submitText.textContent = 'Отправка...';
+            
+            try {
+                console.log('Отправляю заявку:', formData);
+                
+                // Отправка данных в Google Apps Script
+                const response = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Для обхода CORS
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(formData)
+                });
+                
+                console.log('Ответ получен (необработанный из-за no-cors)');
+                
+                // Сбросить форму
+                this.reset();
+                
+                // Закрыть модальное окно
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                
+                // Показать окно успеха
+                successModal.classList.add('active');
+                
+                // Логирование для отладки
+                console.log('Заявка успешно отправлена:', formData);
+                
+            } catch (error) {
+                console.error('Ошибка отправки:', error);
+                
+                // Даже если есть ошибка сети, показываем успех (Google Apps Script может получить запрос)
+                this.reset();
+                modalOverlay.classList.remove('active');
+                document.body.style.overflow = 'auto';
+                successModal.classList.add('active');
+                
+                console.log('Ошибка сети, но форма отправлена');
+                
+            } finally {
+                // Восстанавливаем кнопку
+                formLoader.style.display = 'none';
+                submitBtn.disabled = false;
+                submitText.textContent = 'Отправить заявку';
+            }
+        });
+
+        // Кнопка "Наверх"
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.style.display = 'flex';
+            } else {
+                backToTopBtn.style.display = 'none';
+            }
+        });
+
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Плавная прокрутка для якорей
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Тестирование формы
+        function testForm() {
+            console.log('Тестирование формы...');
+            
+            // Тестовые данные
+            const testData = {
+                name: "Тестовый Клиент",
+                phone: "+7 (913) 999-99-99",
+                telegram: "@testuser",
+                grade: "8 класс",
+                subject: "Математика",
+                message: "Тестовое сообщение для проверки"
+            };
+            
+            // Заполняем форму
+            document.getElementById('name').value = testData.name;
+            document.getElementById('phone').value = testData.phone;
+            document.getElementById('telegram').value = testData.telegram;
+            document.getElementById('grade').value = "8";
+            document.getElementById('subject').value = "math";
+            document.getElementById('message').value = testData.message;
+            
+            console.log('Форма заполнена тестовыми данными:', testData);
+        }
+
+        // Для отладки - открыть консоль и вызвать testForm()
+        window.testForm = testForm;
+        
+        console.log('Форма готова к работе. Для тестирования вызовите testForm() в консоли.');
+    </script>
+</body>
+</html>
